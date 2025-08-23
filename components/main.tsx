@@ -1,0 +1,17 @@
+import React from 'react'
+import Card from './card'
+
+const Main = () => {
+  return (
+    <div className="max-w-screen-xl py-6 pb-20 px4 mx-auto">
+      <div className="grid gap-7 md:grid-cols-3">
+        {/* {rooms.map((room)=>(
+        <Card room={room} key={(room.id)}/>
+        ))} */}
+        <Card />
+      </div>
+    </div>
+  )
+}
+
+export default Main
