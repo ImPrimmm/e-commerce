@@ -1,51 +1,53 @@
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
-import { IoPeopleOutline } from "react-icons/io5";
-// import { Room } from "@prisma/client";
+import { IoPricetagOutline } from "react-icons/io5";
 import { formatCurrency } from "@/lib/utils";
+import { ProductWithCategory } from "@/types/product";
 
-const Card = () => {
+const Card = ({ product }: { product: ProductWithCategory }) => {
   return (
     <div className="bg-white shadow-lg rounded-sm transition duration-100 hover:shadow-sm">
       <div className="h-[260px] w-auto rounded-t-sm relative">
         <Image
-          src={"/asset/hero.jpg"}
+          src={product.image || ""}
           width={384}
           height={256}
-          alt="room image"
+          alt="Product image"
           className="w-full h-full object-cover rounded-t-sm"
         />
       </div>
       <div className="p-8">
-        <h4 className="text-2xl font-medium">
+        <h4 className="text-2xl font-medium mb-2">
           <Link
-            // href={`/room/${room.id}`}
-            href={"#"}
+            href={`/products/${product.id}`}
             className="hover:text-gray-800 transition duration-150"
           >
-            {/* {room.name} */}
-            wallpeper name
+            {product.name}
           </Link>
         </h4>
-        <h4 className="text-2xl mb-7">
-          <span className="font-semibold text-gray-600">
-            {/* {formatCurrency(room.price)} */}
-            price
+
+        {/* Kategori */}
+        <div className="flex items-center space-x-2 mb-4">
+          <IoPricetagOutline className="text-xl text-gray-700" />
+          <span
+            className="text-gray-500 cursor-pointer text-sm"
+            title={product.categories.map((c) => c.name).join(", ")}
+          >
+            {product.categories.length > 2
+              ? `${product.categories[0].name}, ${product.categories[1].name} ...`
+              : product.categories.map((c) => c.name).join(", ")}
           </span>
-          <span className="text-gray-400 text-sm">/Night</span>
-        </h4>
-        <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-2">
-            <IoPeopleOutline className="text-2xl text-gray-400" />
-            <span className="text-gray-500">
-              {/* {room.capacity === 1 ? "person" : "people"} */}
-              size
-            </span>
-          </div>
+        </div>
+
+        {/* Harga dan Buy Now bersampingan */}
+        <div className="flex items-center justify-between mb-2">
+          <span className="text-2xl font-semibold text-gray-600">
+            {formatCurrency(product.price)}
+            <span className="text-gray-400 text-sm ml-1">/ Meter</span>
+          </span>
           <Link
-            // href={`/room/${room.id}`}
-            href={"#"}
+            href={`/products/${product.id}`}
             className="px-6 py-2.5 md:px-10 md:py-3 font-semibold text-white bg-gray-700 rounded-sm hover:bg-gray-800 transition duration-150"
           >
             Buy Now

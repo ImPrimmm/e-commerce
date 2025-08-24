@@ -25,6 +25,7 @@ model User {
   password      String?
   accounts      Account[]
   orders        Order[]
+  address       String?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -52,25 +53,38 @@ model Account {
 }
 
 model Product {
-  id          String      @id @default(cuid())
+  id          String             @id @default(cuid())
   name        String
-  description String      @db.Text
+  description String             @db.Text
   price       Int
-  stock       Int         @default(0)
+  stock       Int                @default(0)
   image       String?
-  categoryId  String
-  category    Category    @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  categories  ProductCategory[]
+
   orderItems  OrderItem[]
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
 }
 
 model Category {
-  id       String    @id @default(cuid())
-  name     String
-  products Product[]
+  id          String             @id @default(cuid())
+  name        String
+
+  products    ProductCategory[]
 }
+
+model ProductCategory {
+  productId   String
+  categoryId  String
+
+  product     Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+  category    Category  @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@id([productId, categoryId]) // composite primary key
+}
+
 
 model Order {
   id         String      @id @default(cuid())

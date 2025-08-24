@@ -60,14 +60,6 @@ const Navlink = () => {
           </li>
           <li>
             <Link
-              href="/categories"
-              className="block py-2 px-3 text-gray-800 hover:bg-gray-100 rounded-sm md:hover:bg-transparent md:p-0"
-            >
-              Categories
-            </Link>
-          </li>
-          <li>
-            <Link
               href="/about"
               className="block py-2 px-3 text-gray-800 hover:bg-gray-100 rounded-sm md:hover:bg-transparent md:p-0"
             >
@@ -96,10 +88,10 @@ const Navlink = () => {
                   </li>
                   <li>
                     <Link
-                      href="/admin/manageproducts"
+                      href="/admin/manageproduct"
                       className="block py-2 px-3 text-gray-800 hover:bg-gray-100 rounded-sm md:hover:bg-transparent md:p-0 font-bold"
                     >
-                      Manage Products
+                      Manage Product
                     </Link>
                   </li>
                 </>

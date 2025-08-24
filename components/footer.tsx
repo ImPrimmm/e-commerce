@@ -80,7 +80,7 @@ const Footer = () => {
         </div>
       </div>
       <div className="max-w-screen-xl mx-auto px-4 border-t border-gray-500 py-8 text-center text-base text-gray-500">
-        &copy; Copyright 2025 |SMK ANGKASA HUSEIN SASTRANEGARA.
+        &copy; Copyright 2025 | SMK ANGKASA HUSEIN SASTRANEGARA.
       </div>
     </footer>
   );
