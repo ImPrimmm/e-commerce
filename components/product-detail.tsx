@@ -1,17 +1,17 @@
 import Image from "next/image";
-import { getProductDetailById } from "@/lib/data";
+import { getProductDetailById, getUserId } from "@/lib/data";
 import { notFound } from "next/navigation";
 import { IoCheckmark, IoCubeOutline } from "react-icons/io5";
 import { formatCurrency } from "@/lib/utils";
 import OrderForm from "@/components/order-form";
 
 // Contoh: userId bisa diambil dari session
-const userId = "current-logged-in-user-id"; // ganti dengan session sebenarnya
 
 const ProductDetail = async ({ productId }: { productId: string }) => {
   const product = await getProductDetailById(productId);
+  const userId = await getUserId();
+  
   if (!product) return notFound();
-
   return (
     <div className="max-w-screen-xl py-16 px-4 grid lg:grid-cols-12 gap-8 mx-auto">
       <div className="md:col-span-8">

@@ -70,7 +70,7 @@ const Navlink = () => {
             <>
               <li>
                 <Link
-                  href="/order"
+                  href="/checkout"
                   className="block py-2 px-3 text-gray-800 hover:bg-gray-100 rounded-sm md:hover:bg-transparent md:p-0"
                 >
                   My Order

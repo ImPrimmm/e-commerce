@@ -152,32 +152,27 @@ export const createWallpaperOrder = async (
 ) => {
   const name = formData.get("name") as string;
   const phone = formData.get("phone") as string;
+  const address = formData.get("address") as string;
 
-  if (!name || !phone || !quantity || quantity <= 0) {
+  if (!name || !phone || !address || !quantity || quantity <= 0) {
     return { error: { message: "Please fill all fields correctly." } };
   }
 
   try {
-    // ambil harga produk dari database
     const product = await prisma.product.findUnique({
       where: { id: productId },
     });
 
-    if (!product) {
-      return { error: { message: "Product not found." } };
-    }
-
-    if (product.stock < quantity) {
-      return { error: { message: "Not enough stock." } };
-    }
+    if (!product) return { error: { message: "Product not found." } };
+    if (product.stock < quantity) return { error: { message: "Not enough stock." } };
 
     const total = product.price * quantity;
 
-    // buat order beserta orderItem
     const order = await prisma.order.create({
       data: {
         userId,
         total,
+        address,
         status: "pending",
         orderItems: {
           create: [
@@ -194,15 +189,16 @@ export const createWallpaperOrder = async (
       },
     });
 
-    // update stock produk
     await prisma.product.update({
       where: { id: productId },
       data: { stock: product.stock - quantity },
     });
 
-    return { message: "Order successfully created!", order };
+    return { message: "Order successfully created!", orderId: order.id };
   } catch (error) {
     console.log(error);
     return { error: { message: "Failed to create order." } };
   }
 };
+
+

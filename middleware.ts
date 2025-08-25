@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import {auth} from "@/auth";
 
-const ProtectedRoutes = ["/order", "/dashboard", "/manageproducts"];
+const ProtectedRoutes = ["/order", "/dashboard", "/manageproducts",'/checkout'];
 
 export async function middleware(request: NextRequest) {
     const session = await auth();

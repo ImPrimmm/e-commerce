@@ -1,5 +1,6 @@
 import { auth } from '@/auth';
 import { prisma } from '@/lib/prisma';
+import { redirect } from "next/navigation";
 
 export const getCategories = async () => {
     const session = await auth();
@@ -81,3 +82,137 @@ export const getProductDetailById = async (productId: string) => {
   }
 };
 
+export const getOrderById = async (orderId: string) => {
+  if (!orderId) {
+    console.error("getOrderById: orderId is required");
+    return null;
+  }
+
+  try {
+    const order = await prisma.order.findUnique({
+      where: { id: orderId },
+      include: {
+        user: {
+          select: {
+            name: true,
+            email: true,
+            phone: true,
+            address: true,
+          },
+        },
+        orderItems: {
+          include: {
+            product: {
+              select: {
+                name: true,
+                image: true,
+                price: true,
+              },
+            },
+          },
+        },
+        payment: true,
+      },
+    });
+
+    if (!order) {
+      console.warn(`getOrderById: Order not found for ID ${orderId}`);
+      return null;
+    }
+
+    return order;
+  } catch (error) {
+    console.error("getOrderById error:", error);
+    return null;
+  }
+};
+
+export const getUserId = async () => {
+  const session = await auth(); // ambil session
+  if (!session?.user?.id) {
+    redirect("/signin"); // redirect langsung ke halaman login
+  }
+  return session.user.id;
+
+};
+
+export const getOrderByUserId = async (userId: string) => {
+  if (!userId) {
+    console.error("getOrderByUserId: userId is required");
+    return null;
+  }
+
+  try {
+    const orders = await prisma.order.findMany({
+      where: { userId },
+      include: {
+        user: {
+          select: {
+            name: true,
+            email: true,
+            phone: true,
+            address: true,
+          },
+        },
+        orderItems: {
+          include: {
+            product: {
+              select: {
+                name: true,
+                image: true,
+                price: true,
+              },
+            },
+          },
+        },
+        payment: true,
+      },
+      orderBy: { createdAt: "desc" },
+    });
+
+    if (!orders || orders.length === 0) {
+      console.warn(`getOrderByUserId: No orders found for user ${userId}`);
+      return [];
+    }
+
+    return orders;
+  } catch (error) {
+    console.error("getOrderByUserId error:", error);
+    return null;
+  }
+};
+
+export const getOrders = async () => {
+  try {
+    const result = await prisma.order.findMany({
+      orderBy: { createdAt: "desc" },
+      include: {
+        user: {
+          select: {
+            name: true,
+            email: true,
+            phone: true,
+            address: true,
+          },
+        },
+        orderItems: {
+          include: {
+            product: {
+              select: {
+                name: true,
+                image: true,
+                price: true,
+              },
+            },
+          },
+        },
+        payment: true,
+      },
+    });
+
+    return result;
+  } catch (error) {
+    console.log(error);
+  }
+
+};
